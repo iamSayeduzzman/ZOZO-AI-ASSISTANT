@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ZOZO — Your Personal AI Voice Assistant" />
+    <meta name="theme-color" content="#0a0a1a" />
+    <title>ZOZO — Your Personal AI Voice Assistant</title>
+
+    <!-- Google Fonts: Orbitron for futuristic headings, Inter for body -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ═══════════════════════════════════════════
+         HEADER — Branding + Connection Status
+    ═══════════════════════════════════════════ -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+
+        <!-- Logo + Wordmark -->
+        <div class="logo" aria-label="ZOZO AI logo">
+          <div class="logo-icon" aria-hidden="true">
+            <span class="logo-ring logo-ring--outer"></span>
+            <span class="logo-ring logo-ring--inner"></span>
+            <span class="logo-core"></span>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">ZOZO</span>
+            <span class="logo-tagline">Your Personal AI Voice Assistant</span>
+          </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connectionStatus" role="status" aria-live="polite">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span class="status-label" id="statusLabel">Connecting…</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN — Dashboard Content
+    ═══════════════════════════════════════════ -->
+    <main class="dashboard" role="main">
+
+      <!-- ─── AI Orb ─── -->
+      <section class="orb-section" aria-label="AI visual">
+        <div class="orb-container" id="orbContainer" aria-hidden="true">
+          <!-- Glow rings (CSS animated) -->
+          <div class="orb-ring orb-ring--1"></div>
+          <div class="orb-ring orb-ring--2"></div>
+          <div class="orb-ring orb-ring--3"></div>
+          <!-- Core orb sphere -->
+          <div class="orb-core">
+            <div class="orb-inner-glow"></div>
+          </div>
+          <!-- Particle dots (CSS positioned) -->
+          <div class="orb-particles" aria-hidden="true">
+            <span class="particle" style="--i:1"></span>
+            <span class="particle" style="--i:2"></span>
+            <span class="particle" style="--i:3"></span>
+            <span class="particle" style="--i:4"></span>
+            <span class="particle" style="--i:5"></span>
+            <span class="particle" style="--i:6"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Welcome Message ─── -->
+      <section class="welcome-section" aria-label="Welcome">
+        <h1 class="welcome-title">Hello, I'm <span class="accent">ZOZO</span></h1>
+        <p class="welcome-subtitle">
+          Ask me anything — type, transcribe, or start a live voice conversation.
+        </p>
+      </section>
+
+      <!-- ─── Chat Message Container ─── -->
+      <section
+        class="chat-section"
+        aria-label="Conversation"
+      >
+        <div
+          class="chat-container"
+          id="chatContainer"
+          role="log"
+          aria-live="polite"
+          aria-label="Chat messages"
+        >
+
+          <!-- ── AI greeting message (shown by default) ── -->
+          <article class="message message--ai" aria-label="ZOZO says">
+            <div class="message-avatar" aria-hidden="true">
+              <div class="avatar-orb"></div>
+            </div>
+            <div class="message-body">
+              <header class="message-meta">
+                <span class="message-sender">ZOZO</span>
+                <time class="message-time" datetime="">Just now</time>
+              </header>
+              <div class="message-bubble">
+                <p>
+                  Hi there! 👋 I'm <strong>ZOZO</strong>, your personal AI voice assistant.
+                  You can type a message below, tap <strong>Speak</strong> to transcribe,
+                  or tap <strong>Live</strong> for a real-time voice conversation.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.chat-container -->
+      </section>
+
+      <!-- ─── Voice Status Indicator ─── -->
+      <div
+        class="voice-status"
+        id="voiceStatus"
+        role="status"
+        aria-live="assertive"
+        aria-label="Voice recognition status"
+      >
+        <div class="voice-status-icon" id="voiceStatusIcon" aria-hidden="true">
+          <!-- Microphone SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8"  y1="23" x2="16" y2="23"/>
+          </svg>
+        </div>
+        <span class="voice-status-label" id="voiceStatusLabel">Tap Speak to transcribe or Live to talk</span>
+        <!-- Sound-wave bars (animated when listening/speaking) -->
+        <div class="sound-wave" id="soundWave" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- ─── Input Area ─── -->
+      <section class="input-section" aria-label="Message input">
+        <form class="input-area" id="inputForm" novalidate>
+
+          <!-- Text input -->
+          <div class="input-wrapper">
+            <label for="messageInput" class="visually-hidden">Type your message</label>
+            <textarea
+              id="messageInput"
+              name="message"
+              class="message-input"
+              placeholder="Ask ZOZO anything…"
+              rows="1"
+              maxlength="2000"
+              autocomplete="off"
+              spellcheck="true"
+              aria-label="Message input"
+              aria-describedby="charCount"
+            ></textarea>
+            <span class="char-count" id="charCount" aria-live="polite"></span>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="input-actions">
+
+            <!-- Send Button -->
+            <button
+              type="submit"
+              class="btn btn--send"
+              id="sendBtn"
+              aria-label="Send message"
+              title="Send message"
+              disabled
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span class="visually-hidden">Send</span>
+            </button>
+
+            <!-- Phase 4 Microphone Button (Voice-to-Text Transcription) -->
+            <button
+              type="button"
+              class="btn btn--mic"
+              id="micBtn"
+              aria-label="Start voice input"
+              aria-pressed="false"
+              title="Click to record and transcribe voice"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8"  y1="23" x2="16" y2="23"/>
+              </svg>
+              <span class="btn-mic-label" id="micLabel">Speak</span>
+            </button>
+
+            <!-- Phase 5 Real-Time Live Voice Button -->
+            <button
+              type="button"
+              class="btn btn--live"
+              id="liveBtn"
+              aria-label="Start real-time live voice conversation"
+              aria-pressed="false"
+              title="Start real-time live voice conversation"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 10v3"/>
+                <path d="M6 6v11"/>
+                <path d="M10 3v18"/>
+                <path d="M14 8v7"/>
+                <path d="M18 5v13"/>
+                <path d="M22 10v3"/>
+              </svg>
+              <span class="btn-live-label" id="liveLabel">Live</span>
+            </button>
+
+          </div><!-- /.input-actions -->
+        </form><!-- /#inputForm -->
+      </section>
+
+    </main><!-- /.dashboard -->
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
+      <p>
+        <span class="footer-brand">ZOZO AI</span>
+        &mdash; Powered by
+        <a href="https://deepmind.google/technologies/gemini/" target="_blank" rel="noopener noreferrer">
+          Google Gemini
+        </a>
+        &amp;
+        <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">
+          FastAPI
+        </a>
+      </p>
+      <p class="footer-version">v1.1.0 &bull; Phase 5 — Real-Time Voice Streaming</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
