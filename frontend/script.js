@@ -9,8 +9,8 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 const CONFIG = {
-  API_BASE_URL: 'http://127.0.0.1:8000',
-  WS_LIVE_URL: 'ws://127.0.0.1:8000/ws/live',
+  API_BASE_URL: 'https://zozo-backend-bk6i.onrender.com',
+  WS_LIVE_URL: 'wss://zozo-backend-bk6i.onrender.com/ws/live',
 
   ENDPOINT_HEALTH: '/health',
   ENDPOINT_CHAT: '/chat',
